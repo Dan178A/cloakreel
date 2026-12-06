@@ -1,0 +1,4 @@
+# Copia este archivo a denylist.txt (git-ignored) con tus términos reales.
+ClienteConfidencial
+ProyectoInternoX
+C:\Users\

@@ -1,0 +1,12 @@
+{
+  "brand": "CloakReel",
+  "colors": {
+    "bg": "#0B0F17",
+    "surface": "#121826",
+    "accent": "#22D3EE",
+    "text": "#F8FAFC"
+  },
+  "radius": {
+    "card": "12px"
+  }
+}

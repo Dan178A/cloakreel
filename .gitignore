@@ -1,0 +1,16 @@
+# Instrucciones locales para agentes (no subir)
+AGENTS.md
+docs/ARCHITECTURE.md
+denylist.txt
+
+# Entorno y dependencias
+.env
+.env.*
+target/
+node_modules/
+.nuxt/
+.output/
+dist/
+*.exe
+*.log
+.DS_Store
