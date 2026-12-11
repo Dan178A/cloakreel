@@ -1,0 +1,144 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scanner:
+    name: Escáner (Rust)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes ffmpeg
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: scanner
+
+      - name: Formato
+        working-directory: scanner
+        run: cargo fmt --all -- --check
+
+      - name: Lint
+        working-directory: scanner
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Tests
+        working-directory: scanner
+        env:
+          CLOAK_SCAN_REQUIRE_TOOLS: "1"
+        run: cargo test
+
+  studio:
+    name: Studio y Hub (Nuxt)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: studio/pnpm-lock.yaml
+
+      - name: Instalar dependencias
+        working-directory: studio
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        working-directory: studio
+        run: pnpm lint
+
+      - name: Typecheck
+        working-directory: studio
+        run: pnpm typecheck
+
+      - name: Tests
+        working-directory: studio
+        run: pnpm test
+
+      - name: Generar Hub estático
+        working-directory: studio
+        run: pnpm generate
+
+      - name: Verificar salida del Hub
+        working-directory: studio
+        run: pnpm verify:hub
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: scanner
+
+      - name: Compilar escáner para la compuerta
+        working-directory: scanner
+        run: cargo build --release
+
+      - name: Compuerta fail-closed sobre el export (sin hallazgos)
+        working-directory: studio
+        run: |
+          cp ../denylist.example.txt "$RUNNER_TEMP/denylist.txt"
+          ../scanner/target/release/cloak-scan \
+            --denylist "$RUNNER_TEMP/denylist.txt" \
+            --target .output/public \
+            --json
+
+      - name: La compuerta detecta una fuga plantada
+        working-directory: studio
+        run: |
+          echo "demo con ClienteConfidencial" > .output/public/fuga-de-prueba.txt
+          set +e
+          ../scanner/target/release/cloak-scan \
+            --denylist "$RUNNER_TEMP/denylist.txt" \
+            --target .output/public \
+            --json
+          code=$?
+          set -e
+          rm -f .output/public/fuga-de-prueba.txt
+          if [ "$code" -ne 1 ]; then
+            echo "Se esperaba exit 1 con hallazgos y se obtuvo $code"
+            exit 1
+          fi
+          echo "La compuerta bloqueó la fuga plantada (exit 1)"
+
+      - name: La denylist vacía bloquea (fail-closed)
+        working-directory: studio
+        run: |
+          : > "$RUNNER_TEMP/denylist-vacia.txt"
+          set +e
+          ../scanner/target/release/cloak-scan \
+            --denylist "$RUNNER_TEMP/denylist-vacia.txt" \
+            --target .output/public \
+            --json
+          code=$?
+          set -e
+          if [ "$code" -ne 2 ]; then
+            echo "Se esperaba exit 2 con denylist vacía y se obtuvo $code"
+            exit 1
+          fi
+          echo "Fail-closed verificado (exit 2)"
