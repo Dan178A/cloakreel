@@ -71,8 +71,8 @@ flowchart LR
 **Hub público**
 
 - `pnpm generate` exporta un sitio 100 % estático (`nuxt generate`, `CLOAK_BUILD_MODE=hub`).
-- Solo entran los entregables publicados, y solo con sus campos públicos: `public-deliverables.json`
-  no contiene checklist ni estados internos.
+- Solo entran los entregables publicados, y solo con sus campos públicos (incluido `status: "published"`):
+  `public-deliverables.json` no contiene checklist, borradores ni datos de gestión.
 - La ruta privada `/studio` queda fuera del export; `pnpm verify:hub` comprueba que ni títulos ni
   slugs de borradores aparezcan en HTML, JS, CSS o payloads generados.
 
