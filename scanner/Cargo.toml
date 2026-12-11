@@ -3,7 +3,6 @@ name = "cloak-scan"
 version = "0.2.0"
 edition = "2021"
 description = "Escáner fail-closed de entregables: texto, metadatos EXIF y etiquetas de video"
-license = "MIT"
 
 [lib]
 name = "cloak_scan"
