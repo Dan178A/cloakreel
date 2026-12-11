@@ -1,0 +1,10 @@
+/* Archivo generado desde tokens/design-tokens.json. No editar a mano. */
+/* Regenera con: pnpm tokens */
+:root {
+  --cr-brand: CloakReel;
+  --cr-colors-accent: #22D3EE;
+  --cr-colors-bg: #0B0F17;
+  --cr-colors-surface: #121826;
+  --cr-colors-text: #F8FAFC;
+  --cr-radius-card: 12px;
+}

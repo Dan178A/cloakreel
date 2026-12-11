@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+body {
+  background: var(--cr-colors-bg);
+  color: var(--cr-colors-text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}

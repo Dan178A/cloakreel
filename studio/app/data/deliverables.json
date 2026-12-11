@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "mapa-de-procesos",
+    "title": "Mapa de procesos",
+    "summary": "Diagrama interactivo del flujo de trabajo de un equipo de producto, con estados y responsables.",
+    "kind": "Diagrama",
+    "status": "published",
+    "checklist": [
+      { "id": "sin-datos-personales", "label": "Sin datos personales ni rutas locales", "done": true },
+      { "id": "exif-limpio", "label": "Imágenes sin metadatos EXIF", "done": true },
+      { "id": "terminos-revisados", "label": "Términos confidenciales revisados", "done": true }
+    ]
+  },
+  {
+    "slug": "demo-panel-datos",
+    "title": "Demo de panel de datos",
+    "summary": "Recorrido guiado por un panel analítico con datos sintéticos y métricas de ejemplo.",
+    "kind": "Demo en video",
+    "status": "published",
+    "checklist": [
+      { "id": "sin-datos-personales", "label": "Sin datos personales ni rutas locales", "done": true },
+      { "id": "exif-limpio", "label": "Imágenes sin metadatos EXIF", "done": true },
+      { "id": "video-auditado", "label": "Etiquetas de video auditadas", "done": true }
+    ]
+  },
+  {
+    "slug": "guia-de-estilo",
+    "title": "Guía de estilo",
+    "summary": "Sistema visual con tipografía, color y componentes base listos para publicar.",
+    "kind": "Documento",
+    "status": "ready",
+    "checklist": [
+      { "id": "sin-datos-personales", "label": "Sin datos personales ni rutas locales", "done": true },
+      { "id": "exif-limpio", "label": "Imágenes sin metadatos EXIF", "done": true },
+      { "id": "terminos-revisados", "label": "Términos confidenciales revisados", "done": true }
+    ]
+  },
+  {
+    "slug": "caso-de-estudio",
+    "title": "Caso de estudio",
+    "summary": "Borrador en revisión: todavía faltan verificaciones antes de la auditoría previa.",
+    "kind": "Documento",
+    "status": "draft",
+    "checklist": [
+      { "id": "sin-datos-personales", "label": "Sin datos personales ni rutas locales", "done": true },
+      { "id": "exif-limpio", "label": "Imágenes sin metadatos EXIF", "done": false },
+      { "id": "terminos-revisados", "label": "Términos confidenciales revisados", "done": false }
+    ]
+  }
+]

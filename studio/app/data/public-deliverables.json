@@ -1,0 +1,16 @@
+[
+  {
+    "slug": "mapa-de-procesos",
+    "title": "Mapa de procesos",
+    "summary": "Diagrama interactivo del flujo de trabajo de un equipo de producto, con estados y responsables.",
+    "kind": "Diagrama",
+    "status": "published"
+  },
+  {
+    "slug": "demo-panel-datos",
+    "title": "Demo de panel de datos",
+    "summary": "Recorrido guiado por un panel analítico con datos sintéticos y métricas de ejemplo.",
+    "kind": "Demo en video",
+    "status": "published"
+  }
+]
